@@ -6,7 +6,7 @@ All wording, prices, Polar.sh checkout links, and macOS / Windows download URLs 
 
 ## Edit links and copy
 
-- `defaultLocale`: `auto` follows the browser (`zh` when the language starts with `zh`, otherwise `en`). Set `zh` or `en` to pin a language. The visitor’s choice is stored in `localStorage`.
+- `defaultLocale`: `auto` follows the browser (`zh` when the language starts with `zh`, `de` when it starts with `de`, otherwise `en`). Set `zh`, `en`, or `de` to pin a language. The visitor’s choice is stored in `localStorage`.
 - `downloads.windowsUrl`, `downloads.macosUrl` (Apple Silicon), and `downloads.macosIntelUrl`: leave a field empty to show a disabled **Installer coming soon** / **安装包即将发布** state. `downloads.releaseNotesUrl` is the GitHub Release page linked under the buttons for unsigned first-launch steps.
 - `pricing.single.checkoutUrl` and `pricing.family.checkoutUrl`: paste the Polar.sh checkout links. Empty values keep the prices on the page and show “Checkout soon”.
 - `imprintValues`: fill name, address, email, phone, and trade details before the public launch. Empty fields render as yellow badges (`.ph`).

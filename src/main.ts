@@ -1,17 +1,37 @@
 import { mountHero } from './hero';
 
-type Locale = 'en' | 'zh';
+type Locale = 'en' | 'zh' | 'de';
 
 function current(): Locale {
-  return document.documentElement.dataset.lang === 'en' ? 'en' : 'zh';
+  const lang = document.documentElement.dataset.lang;
+  if (lang === 'en' || lang === 'zh' || lang === 'de') return lang;
+  return 'en';
+}
+
+function localeAttr(next: Locale): string {
+  if (next === 'zh') return 'data-zh';
+  if (next === 'de') return 'data-de';
+  return 'data-en';
+}
+
+function htmlLang(next: Locale): string {
+  if (next === 'zh') return 'zh-Hans';
+  if (next === 'de') return 'de';
+  return 'en';
+}
+
+function localeName(next: Locale): string {
+  if (next === 'zh') return '中文';
+  if (next === 'de') return 'Deutsch';
+  return 'English';
 }
 
 function apply(next: Locale, persist: boolean): void {
   const root = document.documentElement;
   root.dataset.lang = next;
-  root.lang = next === 'zh' ? 'zh-Hans' : 'en';
-  document.querySelectorAll<HTMLElement>('[data-en][data-zh]').forEach((node) => {
-    const value = node.getAttribute(next === 'zh' ? 'data-zh' : 'data-en');
+  root.lang = htmlLang(next);
+  document.querySelectorAll<HTMLElement>('[data-en][data-zh][data-de]').forEach((node) => {
+    const value = node.getAttribute(localeAttr(next));
     if (value === null) return;
     if (node.tagName === 'TITLE') node.textContent = value;
     else if (node.hasAttribute('content')) node.setAttribute('content', value);
@@ -28,12 +48,14 @@ function apply(next: Locale, persist: boolean): void {
     /* storage unavailable */
   }
   const status = document.querySelector('#lang-status');
-  if (status) status.textContent = next === 'zh' ? '中文' : 'English';
+  if (status) status.textContent = localeName(next);
 }
 
 document.querySelectorAll<HTMLButtonElement>('[data-set-lang]').forEach((btn) => {
   btn.addEventListener('click', () => {
-    apply(btn.dataset.setLang === 'en' ? 'en' : 'zh', true);
+    const choice = btn.dataset.setLang;
+    const next: Locale = choice === 'zh' || choice === 'de' || choice === 'en' ? choice : 'en';
+    apply(next, true);
   });
 });
 
@@ -86,8 +108,7 @@ async function copyPageLink(target: Element | null): Promise<void> {
     field.remove();
   }
   if (!ok || !(target instanceof HTMLElement)) return;
-  const lang = document.documentElement.dataset.lang === 'en' ? 'data-en' : 'data-zh';
-  target.textContent = target.getAttribute(lang) ?? '';
+  target.textContent = target.getAttribute(localeAttr(current())) ?? '';
   target.hidden = false;
   window.setTimeout(() => {
     target.hidden = true;

@@ -2,7 +2,7 @@ import { siteConfig, type PageId } from './siteConfig';
 
 export type { PageId };
 
-type Text = { readonly en: string; readonly zh: string };
+type Text = { readonly en: string; readonly zh: string; readonly de: string };
 
 function esc(value: string): string {
   return value
@@ -36,7 +36,7 @@ function rich(value: string): string {
 
 function t(text: Text, tag = 'span', extraClass = ''): string {
   const extra = extraClass ? ` ${extraClass}` : '';
-  return `<${tag} class="t t-en${extra}">${rich(text.en)}</${tag}><${tag} class="t t-zh${extra}">${rich(text.zh)}</${tag}>`;
+  return `<${tag} class="t t-en${extra}">${rich(text.en)}</${tag}><${tag} class="t t-zh${extra}">${rich(text.zh)}</${tag}><${tag} class="t t-de${extra}">${rich(text.de)}</${tag}>`;
 }
 
 export function isLiveUrl(url: string): boolean {
@@ -51,11 +51,11 @@ export function isLiveUrl(url: string): boolean {
 function bootScript(): string {
   const mode = JSON.stringify(siteConfig.defaultLocale);
   const key = JSON.stringify(siteConfig.storageKey);
-  return `<script>(function(){var mode=${mode};var key=${key};var saved=null;try{saved=localStorage.getItem(key);}catch(e){saved=null;}var navLang=(navigator.language||"en").toLowerCase();var lang=saved==="en"||saved==="zh"?saved:mode==="zh"||mode==="en"?mode:navLang.indexOf("zh")===0?"zh":"en";var root=document.documentElement;root.dataset.lang=lang;root.lang=lang==="zh"?"zh-Hans":"en";root.dataset.storageKey=key;var ua=navigator.userAgent||"";var plat=navigator.platform||"";root.dataset.os=(/Windows/i.test(ua)||/Win/i.test(plat))?"windows":"macos";var nodes=document.querySelectorAll("[data-en][data-zh]");for(var i=0;i<nodes.length;i++){var node=nodes[i];var value=node.getAttribute(lang==="zh"?"data-zh":"data-en");if(!value)continue;if(node.tagName==="TITLE")node.textContent=value;else if(node.hasAttribute("content"))node.setAttribute("content",value);}})();</script>`;
+  return `<script>(function(){var mode=${mode};var key=${key};var saved=null;try{saved=localStorage.getItem(key);}catch(e){saved=null;}var nav=(navigator.language||"en").toLowerCase();var lang=saved==="en"||saved==="zh"||saved==="de"?saved:mode==="zh"||mode==="en"||mode==="de"?mode:nav.indexOf("zh")===0?"zh":nav.indexOf("de")===0?"de":"en";var root=document.documentElement;root.dataset.lang=lang;root.lang=lang==="zh"?"zh-Hans":lang==="de"?"de":"en";root.dataset.storageKey=key;var ua=navigator.userAgent||"";var plat=navigator.platform||"";root.dataset.os=(/Windows/i.test(ua)||/Win/i.test(plat))?"windows":"macos";var nodes=document.querySelectorAll("[data-en][data-zh][data-de]");for(var i=0;i<nodes.length;i++){var node=nodes[i];var value=node.getAttribute(lang==="zh"?"data-zh":lang==="de"?"data-de":"data-en");if(!value)continue;if(node.tagName==="TITLE")node.textContent=value;else if(node.hasAttribute("content"))node.setAttribute("content",value);else if(node.hasAttribute("data-aria"))node.setAttribute("aria-label",value);}})();</script>`;
 }
 
 function metaPair(name: string, text: Text, attrName = 'name'): string {
-  return `<meta ${attrName}="${esc(name)}" content="${esc(text.en)}" data-en="${esc(text.en)}" data-zh="${esc(text.zh)}" />`;
+  return `<meta ${attrName}="${esc(name)}" content="${esc(text.en)}" data-en="${esc(text.en)}" data-zh="${esc(text.zh)}" data-de="${esc(text.de)}" />`;
 }
 
 function eyeSvg(prefix: string): string {
@@ -112,9 +112,8 @@ function header(): string {
       <a class="brand" href="/">
         ${brandMark()}
         <span class="brand-name">${esc(siteConfig.copy.brand)}</span>
-        <span class="brand-zh">${esc(siteConfig.copy.brandZh)}</span>
       </a>
-      <nav class="nav-links" data-aria="true" data-en="${esc(nav.aria.en)}" data-zh="${esc(nav.aria.zh)}">
+      <nav class="nav-links" aria-label="${esc(nav.aria.en)}" data-aria="true" data-en="${esc(nav.aria.en)}" data-zh="${esc(nav.aria.zh)}" data-de="${esc(nav.aria.de)}">
         <a class="only-d" href="/#features">${t(nav.features)}</a>
         <a class="only-d" href="/#about">${t(nav.about)}</a>
         <a href="/#pricing">${t(nav.pricing)}</a>
@@ -126,12 +125,13 @@ function header(): string {
           <span class="sr">${t(nav.langGroup)}</span>
           <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
           <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
         </div>
       </div>
     </div>
   </header>
   <p id="lang-status" class="sr" aria-live="polite"></p>
-  <p id="copy-toast" class="toast" role="status" hidden data-en="${esc(siteConfig.copy.hero.copied.en)}" data-zh="${esc(siteConfig.copy.hero.copied.zh)}"></p>`;
+  <p id="copy-toast" class="toast" role="status" hidden data-en="${esc(siteConfig.copy.hero.copied.en)}" data-zh="${esc(siteConfig.copy.hero.copied.zh)}" data-de="${esc(siteConfig.copy.hero.copied.de)}"></p>`;
 }
 
 function footer(): string {
@@ -163,28 +163,45 @@ function firstSentence(value: string): { lead: string; rest: string } {
 
 function cell(value: Text): string {
   const { yes, no } = siteConfig.copy.pricing;
-  if (value.en === '✓' && value.zh === '✓') {
+  if (value.en === '✓' && value.zh === '✓' && value.de === '✓') {
     return `<span class="mark yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">${t(yes)}</span></span>`;
   }
-  if (value.en === '—' && value.zh === '—') {
+  if (value.en === '—' && value.zh === '—' && value.de === '—') {
     return `<span class="mark dash">—<span class="sr">${t(no)}</span></span>`;
   }
   return t(value);
 }
 
-function trustStrip(): string {
-  const text = siteConfig.copy.privacyStrip;
-  const en = text.en
-    .split('. ')
-    .map((part) => part.replace(/\.$/, ''))
-    .filter((part) => part.length > 0);
-  const zh = text.zh.split('。').filter((part) => part.length > 0);
-  const count = Math.max(en.length, zh.length);
-  const items = Array.from({ length: count }, (_, index) => {
-    const line = { en: en[index] ?? '', zh: zh[index] ?? '' };
-    return `<li>${t(line)}</li>`;
-  }).join('');
-  return `<div class="trust"><ul class="wrap">${items}</ul></div>`;
+function promiseIcon(name: string): string {
+  const stroke =
+    'fill="none" stroke="#FFAE64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const paths: Record<string, string> = {
+    camera: `<path ${stroke} d="M5 13.2h8.6L16 10h9.2a1 1 0 0 1 1 1v11.2a1 1 0 0 1-1 1H6.2a1 1 0 0 1-1-1V13.2z"/><circle ${stroke} cx="13.2" cy="17.2" r="2.4"/><path ${stroke} d="M6.2 26.2 25.8 6.2"/>`,
+    eye: `<path ${stroke} d="M4 16s4.2-6.2 12-6.2S28 16 28 16s-4.2 6.2-12 6.2S4 16 4 16z"/><circle ${stroke} cx="16" cy="16" r="2.3"/><path ${stroke} d="M6.2 25.8 25.8 6.2"/>`,
+    lock: `<rect ${stroke} x="5" y="8" width="22" height="12.4" rx="1.6"/><path ${stroke} d="M3.4 23.4h25.2"/><rect ${stroke} x="13" y="11" width="6" height="4.2" rx="0.8"/><path ${stroke} d="M14.3 11V9.7a1.7 1.7 0 0 1 3.4 0V11"/>`,
+    bell: `<path ${stroke} d="M16 6.2a4.8 4.8 0 0 1 4.8 4.8v3.1c0 .7.3 1.4.8 1.9l1.5 2.2H8.9l1.5-2.2c.5-.5.8-1.2.8-1.9V11a4.8 4.8 0 0 1 4.8-4.8z"/><path ${stroke} d="M13.6 19.2a2.4 2.4 0 0 0 4.8 0"/><path ${stroke} d="M6.2 25.8 25.8 6.2"/>`,
+  };
+  return `<svg class="promise-icon" viewBox="0 0 32 32" aria-hidden="true">${paths[name] ?? ''}</svg>`;
+}
+
+function promises(): string {
+  const { promises: block } = siteConfig.copy;
+  const cards = block.items
+    .map(
+      (item) => `<article class="promise-card">
+        ${promiseIcon(item.icon)}
+        <h3>${t(item.title)}</h3>
+        <p>${t(item.body)}</p>
+      </article>`,
+    )
+    .join('');
+  return `<section class="promises" id="promises">
+    <div class="wrap">
+      <p class="kicker">${t(block.kicker)}</p>
+      <h2>${t(block.title)}</h2>
+      <div class="promise-grid">${cards}</div>
+    </div>
+  </section>`;
 }
 
 function hero(): string {
@@ -192,7 +209,8 @@ function hero(): string {
   const lines = stage.lines.en
     .map((line, index) => {
       const zh = stage.lines.zh[index] ?? '';
-      return `<li>${t({ en: line, zh })}</li>`;
+      const de = stage.lines.de[index] ?? '';
+      return `<li>${t({ en: line, zh, de })}</li>`;
     })
     .join('');
   return `<section class="hero-section" id="top">
@@ -308,10 +326,11 @@ function about(): string {
   const { about: block } = siteConfig.copy;
   const en = firstSentence(block.statement.en);
   const zh = firstSentence(block.statement.zh);
+  const de = firstSentence(block.statement.de);
   return `<section class="band" id="about">
     <div class="wrap about-wrap">
-      ${t({ en: en.lead, zh: zh.lead }, 'h2', 'about-lead')}
-      ${t({ en: en.rest, zh: zh.rest }, 'p', 'about-rest')}
+      ${t({ en: en.lead, zh: zh.lead, de: de.lead }, 'h2', 'about-lead')}
+      ${t({ en: en.rest, zh: zh.rest, de: de.rest }, 'p', 'about-rest')}
     </div>
   </section>`;
 }
@@ -425,17 +444,16 @@ function pricing(): string {
   </section>`;
 }
 
-function downloadCard(kind: 'mac' | 'win'): string {
-  const { download: block } = siteConfig.copy;
-  const url = kind === 'mac' ? siteConfig.downloads.macosUrl : siteConfig.downloads.windowsUrl;
-  const title = kind === 'mac' ? block.macTitle : block.winTitle;
-  const file = kind === 'mac' ? block.macFile : block.winFile;
+function downloadPill(url: string, title: Text, file: string): string {
   const live = isLiveUrl(url);
-  const label = t({ en: `${title.en} · ${file}`, zh: `${title.zh} · ${file}` });
-  const control = live
+  const label = t({
+    en: `${title.en} · ${file}`,
+    zh: `${title.zh} · ${file}`,
+    de: `${title.de} · ${file}`,
+  });
+  return live
     ? `<a class="status-pill" href="${esc(url.trim())}">${label}</a>`
-    : `<span class="status-pill">${label} · ${t(block.pending)}</span>`;
-  return control;
+    : `<span class="status-pill">${label}</span>`;
 }
 
 function downloadsLive(): boolean {
@@ -450,10 +468,6 @@ function download(): string {
   const { download: block } = siteConfig.copy;
   const { macosIntelUrl, releaseNotesUrl } = siteConfig.downloads;
   const live = downloadsLive();
-  const intel =
-    isLiveUrl(macosIntelUrl)
-      ? `<p class="dl-intel">${linkedPhrase(block.intelLink, macosIntelUrl.trim())}</p>`
-      : '';
   const notes =
     live && isLiveUrl(releaseNotesUrl)
       ? `<p class="dl-note">${t(block.unsignedBefore)}${linkedPhrase(block.releaseLink, releaseNotesUrl.trim())}${t(block.unsignedAfter)}</p>`
@@ -466,10 +480,10 @@ function download(): string {
     </div>
     <div class="dl-side">
       <div class="dl-pills">
-        ${downloadCard('mac')}
-        ${downloadCard('win')}
+        ${downloadPill(siteConfig.downloads.macosUrl, block.macTitle, block.macFile)}
+        ${downloadPill(macosIntelUrl, block.intelLink, block.macFile)}
+        ${downloadPill(siteConfig.downloads.windowsUrl, block.winTitle, block.winFile)}
       </div>
-      ${intel}
       ${notes}
     </div>
   </div>`;
@@ -478,9 +492,10 @@ function download(): string {
 function faq(): string {
   const { faq: block } = siteConfig.copy;
   const items = block.items
-    .map((item) => {
+    .map((item, index) => {
       const body = item.a.map((para) => t(para, 'p')).join('');
-      return `<details class="faq">
+      const open = index === 0 ? ' open' : '';
+      return `<details class="faq"${open}>
         <summary>${t(item.q)}</summary>
         <div class="faq-body">${body}</div>
       </details>`;
@@ -499,16 +514,14 @@ function home(): string {
   return `${header()}
   <main id="content">
     ${hero()}
-    ${trustStrip()}
+    ${promises()}
     ${about()}
     <div class="light-band">
       ${features()}
       ${pricing()}
-    </div>
-    ${evidence()}
-    <div class="light-band light-foot">
       ${faq()}
     </div>
+    ${evidence()}
   </main>
   ${footer()}`;
 }
@@ -527,7 +540,7 @@ function blocks(list: readonly { heading: Text; paragraphs: readonly Text[] }[])
 function fieldValue(kind: 'text' | 'email', value: Text): string {
   if (kind === 'email') {
     const address = siteConfig.contactEmail;
-    return `<a href="mailto:${esc(address)}">${t({ en: address, zh: address })}</a>`;
+    return `<a href="mailto:${esc(address)}">${t({ en: address, zh: address, de: address })}</a>`;
   }
   return t(value);
 }
@@ -603,7 +616,7 @@ export function renderHead(page: PageId): string {
   const meta = siteConfig.copy.pages[page];
   const url = `${siteConfig.domain}${meta.path}`;
   const image = `${siteConfig.domain}/og.png`;
-  return `<title data-en="${esc(meta.title.en)}" data-zh="${esc(meta.title.zh)}">${esc(meta.title.en)}</title>
+  return `<title data-en="${esc(meta.title.en)}" data-zh="${esc(meta.title.zh)}" data-de="${esc(meta.title.de)}">${esc(meta.title.en)}</title>
     ${metaPair('description', meta.description)}
     <link rel="canonical" href="${esc(url)}" />
     <meta name="theme-color" content="#16111F" />
@@ -616,6 +629,7 @@ export function renderHead(page: PageId): string {
     ${metaPair('og:description', meta.description, 'property')}
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_CN" />
+    <meta property="og:locale:alternate" content="de_AT" />
     <meta name="twitter:card" content="summary_large_image" />
     ${metaPair('twitter:title', meta.title)}
     ${metaPair('twitter:description', meta.description)}
