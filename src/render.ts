@@ -82,7 +82,7 @@ function eyeSvg(prefix: string): string {
 }
 
 function frogSvg(): string {
-  return `<svg class="frog-svg" viewBox="0 0 200 180" aria-hidden="true">
+  return `<svg class="frog-svg" viewBox="0 0 200 180" width="200" height="180" aria-hidden="true">
     <ellipse cx="100" cy="164" rx="48" ry="8" fill="rgba(20,40,44,0.16)"/>
     <ellipse cx="70" cy="68" rx="28" ry="28" fill="#e8f8d6" stroke="#215c30" stroke-width="6"/>
     <ellipse cx="130" cy="68" rx="28" ry="28" fill="#e8f8d6" stroke="#215c30" stroke-width="6"/>

@@ -320,6 +320,8 @@ html[data-lang="zh"] .beat-label { text-transform: none; letter-spacing: 0.12em;
 .feature-02 .feature-art { background: #e7e0f6; }
 .feature-03 .feature-art { background: #ffebd9; }
 .feature-art .eye-svg, .mini { width: 70%; height: auto; }
+.mini-pets { width: 100%; height: 100%; display: grid; place-items: center; }
+.mini-pets .frog-svg { width: 132px; max-width: 68%; height: auto; display: block; }
 .feature h3 { font-family: "Noto Serif SC", var(--serif); font-size: 1.35rem; padding: 0 8px; }
 .feature p { margin: 0; padding: 0 8px 8px; font-size: 0.95rem; color: var(--paper-muted); }
 .animal-note { color: #5e3db3 !important; font-weight: 700; font-size: 0.9rem !important; }
