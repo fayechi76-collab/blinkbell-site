@@ -204,7 +204,11 @@ function hero(): string {
         <div class="cta-row">
           <a class="btn btn-amber only-d" href="/#features">${t(hero.seeHow)}</a>
           <button type="button" class="btn btn-amber only-m js-copy-link">${t(hero.copyLink)}</button>
-          <p class="soon-line"><span class="dot" aria-hidden="true"></span>${t(hero.pending)} · macOS / Windows</p>
+          ${
+            downloadsLive()
+              ? `<p class="soon-line"><span class="dot" aria-hidden="true"></span><a href="/#download">${t(hero.available)}</a></p>`
+              : `<p class="soon-line"><span class="dot" aria-hidden="true"></span>${t(hero.pending)} · macOS / Windows</p>`
+          }
         </div>
         <p class="hero-note">${t(hero.note)}</p>
       </div>
@@ -385,7 +389,11 @@ function pricing(): string {
           <p class="price">${t(block.freePrice)}</p>
           <p class="plan-meta">${t(block.freeDetail)}</p>
           <p class="soon">${t(block.included)}</p>
-          <p class="status-pill">${t(siteConfig.copy.hero.pending)}</p>
+          ${
+            downloadsLive()
+              ? `<a class="status-pill" href="/#download">${t(siteConfig.copy.download.getDesktop)}</a>`
+              : `<p class="status-pill">${t(siteConfig.copy.hero.pending)}</p>`
+          }
         </article>
         <article class="plan plan-pay plan-featured">
           <h3>${t(block.singleName)}</h3>
@@ -423,23 +431,46 @@ function downloadCard(kind: 'mac' | 'win'): string {
   const title = kind === 'mac' ? block.macTitle : block.winTitle;
   const file = kind === 'mac' ? block.macFile : block.winFile;
   const live = isLiveUrl(url);
-  const label = `${t(title)} · ${esc(file)}`;
+  const label = t({ en: `${title.en} · ${file}`, zh: `${title.zh} · ${file}` });
   const control = live
     ? `<a class="status-pill" href="${esc(url.trim())}">${label}</a>`
     : `<span class="status-pill">${label} · ${t(block.pending)}</span>`;
   return control;
 }
 
+function downloadsLive(): boolean {
+  return isLiveUrl(siteConfig.downloads.macosUrl) || isLiveUrl(siteConfig.downloads.windowsUrl);
+}
+
+function linkedPhrase(text: Text, href: string): string {
+  return `<a href="${esc(href)}">${t(text)}</a>`;
+}
+
 function download(): string {
   const { download: block } = siteConfig.copy;
+  const { macosIntelUrl, releaseNotesUrl } = siteConfig.downloads;
+  const live = downloadsLive();
+  const intel =
+    isLiveUrl(macosIntelUrl)
+      ? `<p class="dl-intel">${linkedPhrase(block.intelLink, macosIntelUrl.trim())}</p>`
+      : '';
+  const notes =
+    live && isLiveUrl(releaseNotesUrl)
+      ? `<p class="dl-note">${t(block.unsignedBefore)}${linkedPhrase(block.releaseLink, releaseNotesUrl.trim())}${t(block.unsignedAfter)}</p>`
+      : '';
+  const help = live ? '' : `${t(block.pendingHelp)} `;
   return `<div class="download-merge" id="download">
     <div>
       <h3>${t(block.title)}</h3>
-      <p>${t(block.lead)} ${t(block.pendingHelp)} ${t(block.mobile)}</p>
+      <p>${t(block.lead)} ${help}${t(block.mobile)}</p>
     </div>
-    <div class="dl-pills">
-      ${downloadCard('mac')}
-      ${downloadCard('win')}
+    <div class="dl-side">
+      <div class="dl-pills">
+        ${downloadCard('mac')}
+        ${downloadCard('win')}
+      </div>
+      ${intel}
+      ${notes}
     </div>
   </div>`;
 }

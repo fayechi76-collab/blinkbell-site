@@ -59,8 +59,13 @@ export const siteConfig = {
   storageKey: 'blinkbell.lang',
 
   downloads: {
-    macosUrl: '',
-    windowsUrl: '',
+    windowsUrl:
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.0/BlinkBell-v1.0.0-win-x64.zip',
+    macosUrl:
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.0/BlinkBell-v1.0.0-mac-arm64.zip',
+    macosIntelUrl:
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.0/BlinkBell-v1.0.0-mac-x64.zip',
+    releaseNotesUrl: 'https://github.com/fayechi76-collab/blinkbell-site/releases/tag/v1.0.0',
   },
 
   pricing: {
@@ -144,6 +149,7 @@ export const siteConfig = {
       mac: { en: 'Download for macOS', zh: '下载 macOS 版' },
       windows: { en: 'Download for Windows', zh: '下载 Windows 版' },
       pending: { en: 'Installer coming soon', zh: '安装包即将发布' },
+      available: { en: 'macOS and Windows downloads', zh: 'macOS 与 Windows 下载' },
       seeHow: { en: 'See how it works', zh: '看它怎么工作' },
       copyLink: { en: 'Copy link for your computer', zh: '复制链接发到电脑' },
       copied: { en: 'Link copied', zh: '链接已复制' },
@@ -335,12 +341,20 @@ export const siteConfig = {
         en: 'Native apps for macOS and Windows that sit quietly in your menu bar or system tray.',
         zh: '支持 macOS 与 Windows 的原生应用，常驻菜单栏或系统托盘。',
       },
-      macTitle: { en: 'macOS', zh: 'macOS' },
+      macTitle: { en: 'macOS Apple Silicon', zh: 'macOS Apple 芯片' },
       winTitle: { en: 'Windows', zh: 'Windows' },
-      macFile: '.dmg',
-      winFile: '.exe',
-      macAction: { en: 'Download .dmg', zh: '下载 .dmg' },
-      winAction: { en: 'Download .exe', zh: '下载 .exe' },
+      macFile: '.zip',
+      winFile: '.zip',
+      macAction: { en: 'Download .zip', zh: '下载 .zip' },
+      winAction: { en: 'Download .zip', zh: '下载 .zip' },
+      intelLink: { en: 'Intel Mac .zip', zh: 'Intel 芯片 Mac .zip' },
+      getDesktop: { en: 'Download the desktop app', zh: '下载桌面版' },
+      unsignedBefore: {
+        en: 'These builds are unsigned. First-launch steps are on the ',
+        zh: '这些版本未签名。首次打开的步骤见',
+      },
+      releaseLink: { en: 'release page', zh: '发布页' },
+      unsignedAfter: { en: '.', zh: '。' },
       pending: { en: 'Installer coming soon', zh: '安装包即将发布' },
       pendingHelp: {
         en: 'The download link will appear here once the installer is released.',
