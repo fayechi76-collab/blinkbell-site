@@ -371,6 +371,10 @@ function evidence(): string {
         <div class="rhythm-row"><div class="rhythm-label">${t(block.talkLabel)} <strong>26</strong> ${t(block.perMin)}</div>${rhythmBar('talk')}</div>
       </div>
       <p class="chart-note">${t(block.chartNote)} ${link}. ${t(block.note)}</p>
+      <div class="refs">
+        <h3>${t(block.refsTitle)}</h3>
+        ${t(block.refsLead, 'p')}
+      </div>
       <div class="paper-grid">${cards}</div>
     </div>
   </section>`;

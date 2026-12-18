@@ -42,6 +42,7 @@ h1, h2, h3, .price, .about-lead {
 
 html[data-lang="zh"] h1,
 html[data-lang="zh"] h2,
+html[data-lang="zh"] .refs h3,
 html[data-lang="zh"] .about-lead,
 html[data-lang="zh"] .price {
   font-family: "Noto Serif SC", var(--serif);
@@ -392,7 +393,10 @@ html[data-lang="zh"] .beat-label { text-transform: none; letter-spacing: 0.12em;
 .rhythm-label strong { font-family: var(--serif); font-size: 1.9rem; color: var(--ivory); font-weight: 600; }
 .is-rest .rhythm-label, .is-rest strong { color: var(--amber); }
 .rhythm { flex: 1 1 300px; height: 40px; }
-.chart-note, .paper p { color: var(--muted); font-size: 0.9rem; }
+.chart-note, .paper p, .refs p { color: var(--muted); font-size: 0.9rem; }
+.refs { margin-top: 40px; }
+.refs h3 { margin: 0 0 8px; color: var(--ivory); font-size: 1.55rem; }
+.refs p { margin: 0; max-width: 40em; }
 .paper { border-top: 1px solid var(--line); padding-top: 18px; }
 .paper a { font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 

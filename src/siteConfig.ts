@@ -292,6 +292,12 @@ export const siteConfig = {
         zh: '150 名 5–87 岁健康受试者的平均值：',
         de: 'Mittelwerte von 150 gesunden Freiwilligen im Alter von 5–87 Jahren:',
       },
+      refsTitle: { en: 'References', zh: '参考文献', de: 'Quellen & Studien' },
+      refsLead: {
+        en: 'The blink-rate figures above come from these published studies:',
+        zh: '以上关于屏幕前眨眼频率下降的数字，参考自以下公开研究：',
+        de: 'Die obigen Angaben zur Blinzelfrequenz am Bildschirm stammen aus diesen veröffentlichten Studien:',
+      },
       show: { en: 'Show the four studies', zh: '展开四篇文献', de: 'Die vier Studien zeigen' },
       hide: { en: 'Hide the studies', zh: '收起文献', de: 'Studien einklappen' },
       papers: [
