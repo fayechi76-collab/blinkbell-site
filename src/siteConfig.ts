@@ -5,7 +5,7 @@
  * - defaultLocale: "auto" follows the browser language, or pin "zh" / "en".
  * - An empty download URL shows a disabled “Installer coming soon” state.
  * - An empty checkout URL keeps the price visible and marks checkout as not open yet.
- * - Empty imprint strings render as yellow badges. Fill them before the public launch.
+ * - Public contact email is contactEmail. The imprint lists only the pre-launch fields.
  */
 
 export type Locale = 'en' | 'zh';
@@ -47,40 +47,10 @@ const finePrint: Localed = {
   zh: '一次买断包含当前版本，以及适配操作系统的小型兼容性修补；不承诺包含日后的大版本。你依法享有的权利不受影响。',
 };
 
-/** Personal and trade details. Leave '' to show a yellow badge. */
-const imprintValues = {
-  name: '',
-  street: '',
-  postalCity: '',
-  country: '',
-  email: '',
-  phone: '',
-  legalForm: '',
-  registerNumber: '',
-  registerCourt: '',
-  vatId: '',
-  tradeAuthority: '',
-  chamber: '',
-  tradeRules: '',
-  businessPurpose: '',
-} as const;
-
-export type ImprintKey = keyof typeof imprintValues;
-
-export interface ImprintRow {
-  key: ImprintKey;
-  kind: 'text' | 'email' | 'phone';
+export interface ImprintField {
+  kind: 'text' | 'email';
   label: Localed;
-  badge: Localed;
-}
-
-function imprintRow(
-  key: ImprintKey,
-  kind: ImprintRow['kind'],
-  label: Localed,
-  badge: Localed,
-): ImprintRow {
-  return { key, kind, label, badge };
+  value: Localed;
 }
 
 export const siteConfig = {
@@ -108,80 +78,33 @@ export const siteConfig = {
 
   polarUrl: 'https://polar.sh',
   dpaUrl: 'https://www.dsb.gv.at',
+  contactEmail: 'support@blinkbell.app',
 
-  imprintValues,
-
-  imprintRows: [
-    imprintRow('name', 'text', { en: 'Name', zh: '姓名' }, { en: 'Name to be added', zh: '姓名待补充' }),
-    imprintRow(
-      'street',
-      'text',
-      { en: 'Street address', zh: '街道地址' },
-      { en: 'Street address to be added', zh: '街道地址待补充' },
-    ),
-    imprintRow(
-      'postalCity',
-      'text',
-      { en: 'Postal code and city', zh: '邮编与城市' },
-      { en: 'Postal code and city to be added', zh: '邮编与城市待补充' },
-    ),
-    imprintRow(
-      'country',
-      'text',
-      { en: 'Country', zh: '国家或地区' },
-      { en: 'Country to be added', zh: '国家或地区待补充' },
-    ),
-    imprintRow('email', 'email', { en: 'Email', zh: '电子邮箱' }, { en: 'Email to be added', zh: '邮箱待补充' }),
-    imprintRow('phone', 'phone', { en: 'Telephone', zh: '电话' }, { en: 'Telephone to be added', zh: '电话待补充' }),
-    imprintRow(
-      'legalForm',
-      'text',
-      { en: 'Legal form', zh: '法律形式' },
-      { en: 'Legal form to be added', zh: '法律形式待补充' },
-    ),
-    imprintRow(
-      'registerNumber',
-      'text',
-      { en: 'Register number (Firmenbuchnummer)', zh: '登记号（Firmenbuchnummer）' },
-      { en: 'Register number to be added', zh: '登记号待补充' },
-    ),
-    imprintRow(
-      'registerCourt',
-      'text',
-      { en: 'Register court', zh: '登记法院' },
-      { en: 'Register court to be added', zh: '登记法院待补充' },
-    ),
-    imprintRow(
-      'vatId',
-      'text',
-      { en: 'VAT ID (UID)', zh: '增值税号（UID）' },
-      { en: 'VAT ID to be added', zh: '增值税号待补充' },
-    ),
-    imprintRow(
-      'tradeAuthority',
-      'text',
-      { en: 'Trade authority (Gewerbebehörde)', zh: '营业主管机关（Gewerbebehörde）' },
-      { en: 'Trade authority to be added', zh: '营业主管机关待补充' },
-    ),
-    imprintRow(
-      'chamber',
-      'text',
-      { en: 'Chamber (Wirtschaftskammer)', zh: '商会（Wirtschaftskammer）' },
-      { en: 'Chamber to be added', zh: '商会待补充' },
-    ),
-    imprintRow(
-      'tradeRules',
-      'text',
-      { en: 'Applicable trade rules', zh: '适用的营业法规' },
-      { en: 'Trade rules to be added', zh: '营业法规待补充' },
-    ),
-    imprintRow(
-      'businessPurpose',
-      'text',
-      { en: 'Business purpose', zh: '营业内容' },
-      { en: 'Business purpose to be added', zh: '营业内容待补充' },
-    ),
-  ],
+  imprintFields: [
+    {
+      kind: 'text',
+      label: { en: 'Provider', zh: '项目名称' },
+      value: { en: 'BlinkBell', zh: 'BlinkBell' },
+    },
+    {
+      kind: 'text',
+      label: { en: 'Location', zh: '所在地' },
+      value: { en: '4020 Linz, Austria', zh: '奥地利林茨（4020 Linz, Austria）' },
+    },
+    {
+      kind: 'email',
+      label: { en: 'Email', zh: '电子邮箱' },
+      value: { en: 'support@blinkbell.app', zh: 'support@blinkbell.app' },
+    },
+    {
+      kind: 'text',
+      label: { en: 'Status', zh: '当前状态' },
+      value: {
+        en: 'Independent software project (pre-launch)',
+        zh: '独立软件项目（发布前展示阶段）',
+      },
+    },
+  ] as ImprintField[],
 
   copy: {
     brand: 'BlinkBell',
@@ -508,9 +431,9 @@ export const siteConfig = {
     },
 
     legal: {
-      openFields: {
-        en: 'Yellow fields are still open. Fill them in before the site goes public.',
-        zh: '黄色项尚未填写，请在网站公开前补齐。',
+      imprintLater: {
+        en: 'Full statutory operator details under § 5 ECG will be published prior to commercial release.',
+        zh: '正式商业发布前将按奥地利电子商务法（ECG §5）补全完整运营主体信息。',
       },
       privacyIntro: {
         en: 'This notice explains how BlinkBell handles information. The provider is the person or business named in the Impressum.',

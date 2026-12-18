@@ -493,26 +493,17 @@ function blocks(list: readonly { heading: Text; paragraphs: readonly Text[] }[])
     .join('');
 }
 
-function openFields(): string {
-  const missing = siteConfig.imprintRows.some((row) => siteConfig.imprintValues[row.key].trim() === '');
-  if (!missing) return '';
-  return `<p class="open-note">${t(siteConfig.copy.legal.openFields)}</p>`;
-}
-
-function contactValue(kind: 'text' | 'email' | 'phone', value: string, badge: Text): string {
-  const trimmed = value.trim();
-  if (!trimmed) return `<span class="ph">${t(badge)}</span>`;
-  if (kind === 'email') return `<a href="mailto:${esc(trimmed)}">${esc(trimmed)}</a>`;
-  if (kind === 'phone') return `<a href="tel:${esc(trimmed.replaceAll(/\s+/g, ''))}">${esc(trimmed)}</a>`;
-  return esc(trimmed);
+function fieldValue(kind: 'text' | 'email', value: Text): string {
+  if (kind === 'email') {
+    const address = siteConfig.contactEmail;
+    return `<a href="mailto:${esc(address)}">${t({ en: address, zh: address })}</a>`;
+  }
+  return t(value);
 }
 
 function imprintList(): string {
-  const rows = siteConfig.imprintRows
-    .map((row) => {
-      const value = contactValue(row.kind, siteConfig.imprintValues[row.key], row.badge);
-      return `<div><dt>${t(row.label)}</dt><dd>${value}</dd></div>`;
-    })
+  const rows = siteConfig.imprintFields
+    .map((row) => `<div><dt>${t(row.label)}</dt><dd>${fieldValue(row.kind, row.value)}</dd></div>`)
     .join('');
   return `<dl class="imprint-list">${rows}</dl>`;
 }
@@ -523,12 +514,11 @@ function privacyPage(): string {
   <main id="content" class="legal">
     <div class="wrap narrow">
       <h1>${t(siteConfig.copy.pages.privacy.title)}</h1>
-      ${openFields()}
       ${t(legal.privacyIntro, 'p')}
       ${blocks(legal.privacy)}
       <section class="legal-block">
         <h2>${t(legal.contactTitle)}</h2>
-        ${imprintList()}
+        <p><a href="mailto:${esc(siteConfig.contactEmail)}">${esc(siteConfig.contactEmail)}</a></p>
       </section>
     </div>
   </main>
@@ -553,8 +543,8 @@ function imprintPage(): string {
     <div class="wrap narrow">
       <h1>${t(legal.imprintTitle)}</h1>
       ${t(legal.imprintLead, 'p')}
-      ${openFields()}
       ${imprintList()}
+      <p class="imprint-note">${t(legal.imprintLater)}</p>
     </div>
   </main>
   ${footer()}`;

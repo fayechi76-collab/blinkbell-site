@@ -376,7 +376,7 @@ html[data-lang="zh"] .beat-label { text-transform: none; letter-spacing: 0.12em;
 .imprint-list > div { display: grid; grid-template-columns: minmax(9rem, 16rem) 1fr; gap: 8px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .imprint-list dt { font-weight: 700; }
 .imprint-list dd { margin: 0; }
-.open-note { background: #fff8d4; color: #3a3108; border: 1px dashed #d6b400; border-radius: 16px; padding: 12px 14px; }
+.imprint-note { margin-top: 1.4rem; color: var(--muted); font-size: 0.92rem; }
 .toast {
   position: fixed;
   left: 50%;
