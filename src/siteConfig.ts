@@ -71,6 +71,8 @@ export const siteConfig = {
       'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.2/BlinkBell-v1.0.2-mac-arm64.zip',
     macosIntelUrl:
       'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.2/BlinkBell-v1.0.2-mac-x64.zip',
+    androidUrl:
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.2/BlinkBell-v1.0.2-android.apk',
     releaseNotesUrl: 'https://github.com/fayechi76-collab/blinkbell-site/releases/tag/v1.0.2',
   },
 
@@ -417,6 +419,8 @@ export const siteConfig = {
       winFile: '.zip',
       macAction: { en: 'Download .zip', zh: '下载 .zip', de: 'ZIP herunterladen' },
       winAction: { en: 'Download .zip', zh: '下载 .zip', de: 'ZIP herunterladen' },
+      androidTitle: { en: 'Android', zh: 'Android', de: 'Android' },
+      androidFile: '.apk',
       intelLink: { en: 'macOS (Intel)', zh: 'macOS（Intel）', de: 'macOS (Intel)' },
       getDesktop: { en: 'Download the desktop app', zh: '下载桌面版', de: 'Desktop-App herunterladen' },
       unsignedBefore: {
@@ -432,7 +436,11 @@ export const siteConfig = {
         zh: '正式安装包发布后，下载链接会出现在这里。',
         de: 'Der Download-Link erscheint hier, sobald die Datei veröffentlicht ist.',
       },
-      mobile: { en: 'iOS and Android versions are coming soon.', zh: 'iOS 与 Android 版本即将推出。', de: 'Versionen für iOS und Android folgen.' },
+      mobile: {
+        en: 'Android 8.0+ is available now as an .apk. An iOS version is planned for later.',
+        zh: 'Android 8.0 及以上版本现已提供 .apk 安装包，iOS 版本计划稍后推出。',
+        de: 'Android ab 8.0 gibt es jetzt als .apk. Eine iOS-Version ist für später geplant.',
+      },
     },
 
     faq: {
@@ -460,6 +468,11 @@ export const siteConfig = {
               en: 'Windows: click More info, then Run anyway.',
               zh: 'Windows：点 More info，再点 Run anyway。',
               de: 'Windows: auf More info klicken, dann auf Run anyway.',
+            },
+            {
+              en: 'Android: when installing the .apk, allow “Install unknown apps” for your browser or file manager, then grant “Display over other apps” on first launch.',
+              zh: 'Android：安装 .apk 时，请允许浏览器或文件管理器“安装未知应用”；首次打开时，请授予“显示在其他应用上层”权限。',
+              de: 'Android: Erlaube beim Installieren der .apk „Unbekannte Apps installieren“ für deinen Browser oder Dateimanager und gib beim ersten Start „Über anderen Apps einblenden“ frei.',
             },
           ],
         },
@@ -513,9 +526,9 @@ export const siteConfig = {
           },
           a: [
             {
-              en: 'Today: macOS on Apple Silicon, macOS on Intel, and Windows 10 or 11 on a desktop. iOS and Android are planned for later.',
-              zh: '现在支持 Apple 芯片的 macOS、Intel 芯片的 macOS，以及桌面版 Windows 10 或 11。iOS 和 Android 会在以后推出。',
-              de: 'Heute: macOS mit Apple Silicon, macOS mit Intel und Windows 10 oder 11 am Desktop. iOS und Android sind für später geplant.',
+              en: 'Available now: macOS on Apple Silicon, macOS on Intel, Windows 10 or 11, and Android 8.0 or later. iOS is planned for later.',
+              zh: '现已支持 Apple 芯片的 macOS、Intel 芯片的 macOS、Windows 10 或 11，以及 Android 8.0 及以上版本。iOS 版本计划稍后推出。',
+              de: 'Jetzt verfügbar: macOS mit Apple Silicon, macOS mit Intel, Windows 10 oder 11 und Android ab 8.0. iOS ist für später geplant.',
             },
           ],
         },

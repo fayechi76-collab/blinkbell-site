@@ -483,6 +483,7 @@ function download(): string {
         ${downloadPill(siteConfig.downloads.macosUrl, block.macTitle, block.macFile)}
         ${downloadPill(macosIntelUrl, block.intelLink, block.macFile)}
         ${downloadPill(siteConfig.downloads.windowsUrl, block.winTitle, block.winFile)}
+        ${downloadPill(siteConfig.downloads.androidUrl, block.androidTitle, block.androidFile)}
       </div>
       ${notes}
     </div>
