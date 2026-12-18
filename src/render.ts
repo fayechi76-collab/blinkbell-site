@@ -119,9 +119,9 @@ function header(): string {
       <div class="header-tools">
         <div class="lang" role="group">
           <span class="sr">${t(nav.langGroup)}</span>
-          <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
           <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
           <button type="button" data-set-lang="de" aria-pressed="false">DE</button>
+          <button type="button" data-set-lang="zh" aria-pressed="false">中</button>
         </div>
       </div>
     </div>
