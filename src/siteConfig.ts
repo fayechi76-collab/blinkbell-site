@@ -66,12 +66,12 @@ export const siteConfig = {
 
   downloads: {
     windowsUrl:
-      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.0/BlinkBell-v1.0.0-win-x64.zip',
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.1/BlinkBell-v1.0.1-win-x64.zip',
     macosUrl:
-      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.0/BlinkBell-v1.0.0-mac-arm64.zip',
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.1/BlinkBell-v1.0.1-mac-arm64.zip',
     macosIntelUrl:
-      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.0/BlinkBell-v1.0.0-mac-x64.zip',
-    releaseNotesUrl: 'https://github.com/fayechi76-collab/blinkbell-site/releases/tag/v1.0.0',
+      'https://github.com/fayechi76-collab/blinkbell-site/releases/download/v1.0.1/BlinkBell-v1.0.1-mac-x64.zip',
+    releaseNotesUrl: 'https://github.com/fayechi76-collab/blinkbell-site/releases/tag/v1.0.1',
   },
 
   pricing: {
@@ -447,9 +447,9 @@ export const siteConfig = {
           },
           a: [
             {
-              en: 'These early v1.0.0 builds are unsigned. They are not yet notarized by Apple or signed for Windows. You only do this once.',
-              zh: '这些早期的 v1.0.0 版本尚未签名，也还没有经过 Apple 公证或 Windows 签名。下面的步骤只需做一次。',
-              de: 'Diese frühen v1.0.0-Versionen sind nicht signiert. Sie sind noch nicht von Apple notarisiert und nicht für Windows signiert. Die Schritte unten brauchst du nur einmal.',
+              en: 'These early v1.0.1 builds are unsigned. They are not yet notarized by Apple or signed for Windows. You only do this once.',
+              zh: '这些早期的 v1.0.1 版本尚未签名，也还没有经过 Apple 公证或 Windows 签名。下面的步骤只需做一次。',
+              de: 'Diese frühen v1.0.1-Versionen sind nicht signiert. Sie sind noch nicht von Apple notarisiert und nicht für Windows signiert. Die Schritte unten brauchst du nur einmal.',
             },
             {
               en: 'macOS: click Done. Do not move BlinkBell to the Trash. Then open System Settings → Privacy & Security, scroll to Security, and click Open Anyway next to BlinkBell.app.',
