@@ -191,9 +191,9 @@ export const siteConfig = {
     promises: {
       kicker: { en: 'Built for quiet trust', zh: '安静的信任', de: 'Ruhiges Vertrauen' },
       title: {
-        en: 'Four promises before you install',
-        zh: '装之前，先看这四条承诺',
-        de: 'Vier Versprechen vor der Installation',
+        en: 'Four promises for your privacy & comfort',
+        zh: '关于隐私与舒适的四个承诺',
+        de: 'Vier Versprechen für Privatsphäre & Komfort',
       },
       items: [
         {
