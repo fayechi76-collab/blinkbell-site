@@ -1,6 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="BlinkBell">
-  <rect width="32" height="32" rx="8" fill="#16111F"/>
-  <path d="M5 19C5 11 10 6 16 6s11 5 11 13" fill="none" stroke="#FFAE64" stroke-width="2.6" stroke-linecap="round"/>
-  <path d="M3 19c6 5 20 5 26 0" fill="none" stroke="#FFAE64" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="16" cy="27.5" r="2.4" fill="#FFAE64"/>
+  <defs>
+    <linearGradient id="bb-green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#14796a"/>
+      <stop offset="100%" stop-color="#0b564c"/>
+    </linearGradient>
+    <clipPath id="bb-squircle">
+      <rect width="32" height="32" rx="7.2"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#bb-squircle)">
+    <rect width="32" height="32" fill="url(#bb-green)"/>
+    <ellipse cx="16" cy="16.64" rx="10.56" ry="6.144" fill="#f4f7f4" fill-opacity="0.96"/>
+    <ellipse cx="16" cy="16.64" rx="9.984" ry="5.696" fill="#10211e" fill-opacity="0.92"/>
+    <ellipse cx="16" cy="16.64" rx="9.6" ry="5.44" fill="#f6f3ec"/>
+    <circle cx="16" cy="16.64" r="2.496" fill="#1e6578"/>
+    <circle cx="16" cy="16.64" r="1.697" fill="#2f88a4"/>
+    <circle cx="16" cy="16.64" r="0.948" fill="#12171a"/>
+    <ellipse cx="15.301" cy="15.841" rx="0.399" ry="0.275" fill="#ffffff" fill-opacity="0.95"/>
+  </g>
 </svg>

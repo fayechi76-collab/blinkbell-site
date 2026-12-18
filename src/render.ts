@@ -97,11 +97,7 @@ function frogSvg(): string {
 }
 
 function brandMark(): string {
-  return `<svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
-    <path d="M5 19C5 11 10 6 16 6s11 5 11 13" fill="none" stroke="#FFAE64" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M3 19c6 5 20 5 26 0" fill="none" stroke="#FFAE64" stroke-width="2.6" stroke-linecap="round"/>
-    <circle cx="16" cy="27.5" r="2.4" fill="#FFAE64"/>
-  </svg>`;
+  return `<img class="brand-mark" src="/favicon.svg" alt="" width="28" height="28" />`;
 }
 
 function header(): string {

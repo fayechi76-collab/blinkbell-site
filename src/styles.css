@@ -110,7 +110,7 @@ html[data-lang="de"] .t-zh { display: none !important; }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-height: 72px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-height: 44px; color: #fff; }
 .brand:hover { color: #fff; }
-.brand-mark { width: 32px; height: 32px; }
+.brand-mark { width: 28px; height: 28px; display: block; border-radius: 7px; }
 .brand-name { font-family: var(--serif); font-weight: 600; font-size: 1.25rem; color: #fff; }
 .nav-links { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 0.9rem; }
 .nav-links a {
